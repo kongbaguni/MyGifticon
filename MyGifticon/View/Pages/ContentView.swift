@@ -120,7 +120,7 @@ struct ContentView: View {
     }
     
     var mainView: some View {
-        NavigationStack {
+        NavigationSplitView {
             DirectionReader { isLandscape in
                 if !isLandscape {
                     ZStack {
@@ -144,19 +144,13 @@ struct ContentView: View {
                 else {
                     ZStack {
                         HStack {
-                            if gifticons.count == 0 && usedGifticons.count == 0 {
-                                HomePlaceHolderView()
-                                Spacer()
-                            } else {
-                                if gifticons.count > 0 {
-                                    GifticonListView()
-                                }
-                                if usedGifticons.count > 0 {
-                                    UsedGifticonListView()
-                                }
+                            if gifticons.count > 0 {
+                                GifticonListView()
+                            }
+                            if usedGifticons.count > 0 {
+                                UsedGifticonListView()
                             }
                         }
-                        
                         VStack {
                             Spacer()
                             buttons
@@ -165,8 +159,9 @@ struct ContentView: View {
                     
                 }
             }
+        } detail: {
+            HomePlaceHolderView()
         }
-
     }
     
     
@@ -181,7 +176,9 @@ struct ContentView: View {
                     }
                 )
             }
+           
             mainView
+            
             VStack {
                 Spacer()
                 adView

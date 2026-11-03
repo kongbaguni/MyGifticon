@@ -119,6 +119,16 @@ extension UIImage {
     
     // MARK: - 바코드/QR코드 인식
     fileprivate func performBarcodeDetection(completion: @escaping (String?) -> Void) {
+#if targetEnvironment(simulator)
+        // 💡 시뮬레이터 환경: Vision을 실행하지 않고 가상 바코드 값 전달
+        DispatchQueue.main.async {
+            let randomDigits = (0..<10).map { _ in String(Int.random(in: 0...9)) }.joined()
+            let mockBarcode = "880\(randomDigits)"
+            
+            Log.debug("[시뮬레이터] 랜덤 가상 바코드 반환: \(mockBarcode)")
+            completion(mockBarcode)
+        }
+#else
         guard let cgImage = self.cgImage else { return }
         
         let request = VNDetectBarcodesRequest { request, error in
@@ -147,6 +157,7 @@ extension UIImage {
                 Log.debug("바코드 핸들러 에러: \(error.localizedDescription)")
             }
         }
+#endif
     }
     
     func getGifticon(completion:@escaping (GifticonModel?, GifticonError?) -> Void) {
