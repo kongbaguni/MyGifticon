@@ -82,7 +82,7 @@ struct ContentView: View {
     var listView : some View {
         VStack {
             if gifticons.count == 0 && usedGifticons.count == 0 {
-                HomePlaceHolderView()
+                HomePlaceHolderView.placeHolder1
                 Spacer()
             } else {
                 if usedGifticons.count > 0  && gifticons.count > 0 {
@@ -160,7 +160,7 @@ struct ContentView: View {
                 }
             }
         } detail: {
-            HomePlaceHolderView()
+            HomePlaceHolderView.placeHolder2
         }
     }
     

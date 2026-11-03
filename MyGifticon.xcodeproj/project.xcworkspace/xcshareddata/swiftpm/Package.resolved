@@ -1,5 +1,5 @@
 {
-  "originHash" : "13d1f5d873c01e3b875623849be1bc9e9c7a3b288081a0616caaf519fa8c842b",
+  "originHash" : "402553c5f0da7e42a88649881bddcec2db7e7029585e8d414008c6ba2fc93b5a",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -124,7 +124,7 @@
       "location" : "git@github.com:kongbaguni/KongUIKit.git",
       "state" : {
         "branch" : "dev",
-        "revision" : "787d0aea2cc5b3a1d2c863b7b744af69e1c08506"
+        "revision" : "a3e5b15d5c3b6823ea0fdc62ce2560749150319d"
       }
     },
     {

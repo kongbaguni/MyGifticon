@@ -86,5 +86,7 @@ extension LocationManager : CLLocationManagerDelegate {
     // 위치 업데이트 실패 처리
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         print("Location update failed:", error.localizedDescription)
+        didUpdateLocation(nil)
+        reportCount += 1
     }
 }

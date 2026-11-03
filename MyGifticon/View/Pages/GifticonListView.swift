@@ -60,7 +60,17 @@ struct GifticonListView: View {
     var listView : some View {
         List {
             Section {
-                KSelectView(items: GifticonModel.tags, canCancel: true, selected: $selectedTag)
+                GeometryReader { proxy in
+                    KSelectView(
+                        items: GifticonModel.tags,
+                        canCancel: true,
+                        selected: $selectedTag,
+                        itemSize: .init(
+                            width: proxy.size.width / 6,
+                            height: proxy.size.width / 6 + 10
+                        )
+                    )
+                }
                 if selectedTag != nil && filteredList.isEmpty {
                     Text("empty list msg when tag is selected")
                 }

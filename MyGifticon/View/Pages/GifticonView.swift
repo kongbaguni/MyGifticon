@@ -234,6 +234,7 @@ struct GifticonView : View {
             }
         }
     }
+    
     var body: some View {
         GeometryReader { proxy in
             DirectionReader { isLandscape in
