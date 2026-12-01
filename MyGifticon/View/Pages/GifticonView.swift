@@ -56,6 +56,8 @@ struct GifticonView : View {
     
     @State var isScheduledNotify:Bool = false
     
+    @State var url:String = ""
+    
     func barcodeView(width: CGFloat)-> some View {
         VStack(alignment: .center) {
             KBarcodeView(text: model.barcode, conerRadius: 20)
@@ -125,23 +127,12 @@ struct GifticonView : View {
             else {
                 Text(String(format: NSLocalizedString("%d days left", comment: "%d 일 남음"), model.daysUntilLimit))
             }
+            
         }
     }
     
     var urlView: some View {
-        Group {
-            if !model.urlString.isEmpty {
-                Button {
-                    guard let url = URL(string: model.urlString) else {
-                        return
-                    }
-                    UIApplication.shared.open(url)
-                } label: {
-                    Text(model.urlString)
-                        .lineLimit(1)
-                }
-            }
-        }
+        ToggleURLEditView(title: "url", url: $url)
     }
     
     var toggleScheduleSwitch : some View {
@@ -282,6 +273,7 @@ struct GifticonView : View {
         .navigationTitle(Text("Gifticon"))
         .padding()
         .onAppear {
+            url = model.urlString
             memo = model.memo
             tagItem = model.tagItem
             UserNotificationManager.isRegisteredForRemoteNotifications(model: model) { isReg in
@@ -290,6 +282,7 @@ struct GifticonView : View {
         }
         .onDisappear {
             do {
+                model.urlString = url
                 model.memo = memo
                 model.tag = tagItem?.id ?? 0
                 if isUsed {
@@ -333,7 +326,14 @@ struct GifticonView : View {
 }
 
 #Preview {
-    GifticonView(model: .init(title: "투썸플레이스 치즈케이크 test", barcode: "124312", limitDate: "2026.04.04", image: .init(systemName: "circle")!), isNew: true, isUsed: false)
+    GifticonView(model:
+            .init(
+                title: "투썸플레이스 치즈케이크 test",
+                barcode: "124312",
+                limitDate: "2026.04.04",
+                image: .init(systemName: "circle")!,
+                url: "https://test.com"
+            ), isNew: true, isUsed: false)
     
     
 }

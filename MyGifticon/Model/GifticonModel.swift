@@ -190,7 +190,16 @@ final class GifticonModel {
     }
     
     // Required initializer for @Model types
-    init(title: String, barcode: String, limitDate: String, image: UIImage) {
+    init(
+        title: String,
+        barcode: String,
+        limitDate: String,
+        image: UIImage,
+        url:String? = nil
+    ) {
+        if let url = url {
+            self.urlString = url
+        }
         self.title = title
         self.barcode = barcode
         self.limitDateYMD = limitDate
