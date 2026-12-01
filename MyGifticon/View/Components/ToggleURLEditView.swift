@@ -14,8 +14,13 @@ struct ToggleURLEditView : View {
     var body: some View {
         HStack {
             if isEdit {
-                TextField(title, text: $url)
-                    .textFieldStyle(.roundedBorder)
+                TextEditor(text: $url)
+                    .textEditorStyle(.automatic)
+                    .padding(8)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(Color.gray.opacity(0.4), lineWidth: 1)
+                    )
                 Button {
                     isEdit = false
                 } label: {
@@ -37,10 +42,13 @@ struct ToggleURLEditView : View {
                 }
                 Spacer()
             }
-        }
+        }.padding(.vertical, 5)
     }
 }
 
 #Preview {
-    ToggleURLEditView(title: "test", url: .constant("aaa"))
+    VStack {
+        ToggleURLEditView(title: "test", url: .constant("aaa"))
+        Spacer()
+    }
 }
